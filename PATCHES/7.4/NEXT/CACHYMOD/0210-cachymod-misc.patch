@@ -1,5 +1,5 @@
 diff --git a/Makefile b/Makefile
-index 17a8036..e6caf4d 100644
+index ea6faa9..fb75bc2 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -817,7 +817,7 @@ ifdef need-config
@@ -158,10 +158,10 @@ index 6e3ef89..f9a2c1c 100644
  	struct wnd_bitmap *wnd;
  
 diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 2d92b2b..9574e18 100644
+index af726b9..41f5d44 100644
 --- a/include/linux/blkdev.h
 +++ b/include/linux/blkdev.h
-@@ -685,7 +685,8 @@ enum {
+@@ -690,7 +690,8 @@ enum {
  	QUEUE_FLAG_MAX
  };
  
@@ -233,7 +233,7 @@ index 2d9d3d6..6e24575 100644
  
  	.get_rr_interval	= get_rr_interval_fair,
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 3bb9f03..4353df2 100644
+index 22f2240..0b10a74 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
 @@ -202,7 +202,7 @@ config DYNAMIC_DEBUG_CORE
@@ -285,24 +285,3 @@ index 801c767..46468b0 100644
  }
  
  /* Return SKB_NOT_DROPPED_YET if @skb can be queued, or the drop reason. */
-diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
-index f6deadc..3b69c6e 100644
---- a/scripts/Makefile.lib
-+++ b/scripts/Makefile.lib
-@@ -478,13 +478,13 @@ quiet_cmd_xzmisc = XZMISC  $@
- # be used because it would require zstd to allocate a 128 MB buffer.
- 
- quiet_cmd_zstd = ZSTD    $@
--      cmd_zstd = cat $(real-prereqs) | $(ZSTD) -19 > $@
-+      cmd_zstd = cat $(real-prereqs) | $(ZSTD) -6 > $@
- 
- quiet_cmd_zstd22 = ZSTD22  $@
--      cmd_zstd22 = cat $(real-prereqs) | $(ZSTD) -22 --ultra > $@
-+      cmd_zstd22 = cat $(real-prereqs) | $(ZSTD) -6 --ultra > $@
- 
- quiet_cmd_zstd22_with_size = ZSTD22  $@
--      cmd_zstd22_with_size = { cat $(real-prereqs) | $(ZSTD) -22 --ultra; $(size_append); } > $@
-+      cmd_zstd22_with_size = { cat $(real-prereqs) | $(ZSTD) -6 --ultra; $(size_append); } > $@
- 
- # ASM offsets
- # ---------------------------------------------------------------------------

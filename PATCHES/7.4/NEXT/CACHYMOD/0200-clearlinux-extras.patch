@@ -297,10 +297,10 @@ index 3bcc03f..43f7943 100644
  #define BOND_DEFAULT_TX_QUEUES 16   /* Default number of tx queues per device */
  
 diff --git a/init/Kconfig b/init/Kconfig
-index 22e1abd..0958974 100644
+index 645dac4..99b2573 100644
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1594,7 +1594,7 @@ menuconfig EXPERT
+@@ -1581,7 +1581,7 @@ menuconfig EXPERT
  	  Only use this if you really know what you are doing.
  
  config UID16
@@ -366,7 +366,7 @@ index b9c180a..e4d7c04 100644
  
  	return state;
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 3b40ec2..3bb9f03 100644
+index 0dbf46b..22f2240 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
 @@ -210,7 +210,7 @@ config SYMBOLIC_ERRNAME

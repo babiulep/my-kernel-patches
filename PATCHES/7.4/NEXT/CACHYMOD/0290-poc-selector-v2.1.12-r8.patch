@@ -38,10 +38,10 @@ index f96812d..ebbdb30 100644
  
  struct sched_domain {
 diff --git a/init/Kconfig b/init/Kconfig
-index 0958974..91f91b5 100644
+index 99b2573..8f66600 100644
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1323,6 +1323,19 @@ config SCHED_AUTOGROUP
+@@ -1310,6 +1310,19 @@ config SCHED_AUTOGROUP
  	  desktop applications.  Task group autogeneration is currently based
  	  upon task session.
  
@@ -62,7 +62,7 @@ index 0958974..91f91b5 100644
  	bool "Kernel->user space relay support (formerly relayfs)"
  	select IRQ_WORK
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index c7b1d12..49e8da0 100644
+index 8052b34..5a6d354 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
 @@ -24,6 +24,12 @@
@@ -78,7 +78,7 @@ index c7b1d12..49e8da0 100644
  /*
   * Block a retained proxy donor, telling put_prev_task_scx() that the donor is
   * about to be dequeued and must not be reenqueued.
-@@ -7723,6 +7729,15 @@ static void scx_root_disable(struct scx_sched *sch)
+@@ -7734,6 +7740,15 @@ static void scx_root_disable(struct scx_sched *sch)
  	cpus_read_lock();
  	RCU_INIT_POINTER(scx_root, NULL);
  	scx_cid_retire_tables();
@@ -94,7 +94,7 @@ index c7b1d12..49e8da0 100644
  	cpus_read_unlock();
  
  	/*
-@@ -9011,6 +9026,14 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+@@ -9022,6 +9037,14 @@ static void scx_root_enable_workfn(struct kthread_work *work)
  	scx_cgroup_unlock();
  	percpu_up_write(&scx_fork_rwsem);
  

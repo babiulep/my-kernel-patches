@@ -7,6 +7,9 @@ These are based on the following patch series:
 - [cachyos](https://github.com/CachyOS/kernel-patches.git)  
 - [cachymod](https://github.com/marioroy/cachymod)
 
+## 2026-11-30
+- NEXT: update patches
+
 ## 2026-11-28
 - NEXT/TIP: add/update patches
 - NEXT/NVIDIA: support the Linux 7.4/5 procfs rework and dma_fence_init() flags  

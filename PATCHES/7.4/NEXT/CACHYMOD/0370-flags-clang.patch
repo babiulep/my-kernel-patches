@@ -1,8 +1,8 @@
 diff --git a/Makefile b/Makefile
-index e6caf4d..65424a3 100644
+index fb75bc2..4aacb1a 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -972,6 +972,40 @@ endif
+@@ -952,6 +952,40 @@ KBUILD_RUSTFLAGS += -Coverflow-checks=$(if $(CONFIG_RUST_OVERFLOW_CHECKS),y,n)
  # Tell gcc to never replace conditional load with a non-conditional one
  KBUILD_CFLAGS	+= $(CONFIG_CC_OPT_NO_ALLOW_STORE_DATA_RACES)
  
