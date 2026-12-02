@@ -102,10 +102,10 @@ index 7386d04..dc87f99 100644
  #define MAX_FREQUENCY_UP_THRESHOLD		(100)
  
 diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 02038a9..d1f7fc1 100644
+index 010a720..0e6b1de 100644
 --- a/drivers/md/dm-crypt.c
 +++ b/drivers/md/dm-crypt.c
-@@ -3259,6 +3259,9 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+@@ -3263,6 +3263,9 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  			goto bad;
  	}
  
@@ -255,7 +255,7 @@ index 22f2240..0b10a74 100644
  	  Say Y here to make BUG() panics output the file name and line number
  	  of the BUG call as well as the EIP and oops trace.  This aids
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 801c767..46468b0 100644
+index 975e650..aa8fb23 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
 @@ -5408,11 +5408,25 @@ static void tcp_ofo_queue(struct sock *sk)
