@@ -7,6 +7,9 @@ These are based on the following patch series:
 - [cachyos](https://github.com/CachyOS/kernel-patches.git)  
 - [cachymod](https://github.com/marioroy/cachymod)
 
+## 2026-12-04
+- NEXT: add jiffies patch when comping with clang 24
+
 ## 2026-12-02
 - NEXT: update PoC Selector from v2.1.12-r8 to v2.1.13
 
