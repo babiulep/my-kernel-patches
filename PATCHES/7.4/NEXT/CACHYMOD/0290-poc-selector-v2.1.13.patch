@@ -36,7 +36,7 @@ index f96812d..0a2ccba 100644
  
  struct sched_domain {
 diff --git a/init/Kconfig b/init/Kconfig
-index 99b2573..8f66600 100644
+index 9086e1f..6722d34 100644
 --- a/init/Kconfig
 +++ b/init/Kconfig
 @@ -1310,6 +1310,19 @@ config SCHED_AUTOGROUP
@@ -60,7 +60,7 @@ index 99b2573..8f66600 100644
  	bool "Kernel->user space relay support (formerly relayfs)"
  	select IRQ_WORK
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 2785434..9cb0240 100644
+index c6ee91f..995415f 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
 @@ -24,6 +24,12 @@
@@ -76,7 +76,7 @@ index 2785434..9cb0240 100644
  /*
   * Block a retained proxy donor, telling put_prev_task_scx() that the donor is
   * about to be dequeued and must not be reenqueued.
-@@ -7737,6 +7743,15 @@ static void scx_root_disable(struct scx_sched *sch)
+@@ -7744,6 +7750,15 @@ static void scx_root_disable(struct scx_sched *sch)
  	cpus_read_lock();
  	RCU_INIT_POINTER(scx_root, NULL);
  	scx_cid_retire_tables();
@@ -92,7 +92,7 @@ index 2785434..9cb0240 100644
  	cpus_read_unlock();
  
  	/*
-@@ -9025,6 +9040,14 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+@@ -9032,6 +9047,14 @@ static void scx_root_enable_workfn(struct kthread_work *work)
  	scx_cgroup_unlock();
  	percpu_up_write(&scx_fork_rwsem);
  
@@ -159,12 +159,12 @@ index 3e30b6b..d15efc1 100644
  		target = prev_aff;
  		goto select_smt_priority;
 diff --git a/kernel/sched/idle.c b/kernel/sched/idle.c
-index 451b484..ea6e668 100644
+index fb41bbe..2496851 100644
 --- a/kernel/sched/idle.c
 +++ b/kernel/sched/idle.c
-@@ -305,6 +305,11 @@ static void do_idle(void)
+@@ -306,6 +306,11 @@ static void do_idle(void)
+ 
  	__current_set_polling();
- 	tick_nohz_idle_enter();
  
 +#ifdef CONFIG_SCHED_POC_SELECTOR
 +	/* POC Selector: mark CPU as idle */
@@ -174,7 +174,7 @@ index 451b484..ea6e668 100644
  	while (!need_resched()) {
  
  		/*
-@@ -358,6 +363,11 @@ static void do_idle(void)
+@@ -367,6 +372,11 @@ static void do_idle(void)
  		arch_cpu_idle_exit();
  	}
  
@@ -1070,7 +1070,7 @@ index 32f7655..83eebf2 100644
  {
  	set_task_rq(p, cpu);
 diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index 528897a..f4b6e05 100644
+index b980145..49b767e 100644
 --- a/kernel/sched/topology.c
 +++ b/kernel/sched/topology.c
 @@ -3193,6 +3193,9 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att

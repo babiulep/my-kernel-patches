@@ -7,6 +7,9 @@ These are based on the following patch series:
 - [cachyos](https://github.com/CachyOS/kernel-patches.git)  
 - [cachymod](https://github.com/marioroy/cachymod)
 
+## 2026-12-05
+- NEXT: add extra flags for clang (LTO/AutoFDO)
+
 ## 2026-12-04
 - NEXT: add jiffies patch when comping with clang 24
 

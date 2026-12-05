@@ -116,10 +116,10 @@ index 010a720..0e6b1de 100644
  	if (ret < 0)
  		goto bad;
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
-index 9854478..46a28d4 100644
+index 90a7912..f834d29 100644
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -277,6 +277,9 @@ static const struct usb_device_id usb_quirk_list[] = {
+@@ -286,6 +286,9 @@ static const struct usb_device_id usb_quirk_list[] = {
  	/* Logitech Harmony 700-series */
  	{ USB_DEVICE(0x046d, 0xc122), .driver_info = USB_QUIRK_DELAY_INIT },
  
@@ -130,7 +130,7 @@ index 9854478..46a28d4 100644
  	{ USB_DEVICE(0x0471, 0x0155), .driver_info = USB_QUIRK_RESET_RESUME },
  
 diff --git a/fs/dcache.c b/fs/dcache.c
-index a438a7d..67cbad4 100644
+index d5c666b..7d8fc11 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
 @@ -76,7 +76,7 @@
@@ -233,7 +233,7 @@ index 2d9d3d6..6e24575 100644
  
  	.get_rr_interval	= get_rr_interval_fair,
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 22f2240..0b10a74 100644
+index 908d0ee..4a18c42 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
 @@ -202,7 +202,7 @@ config DYNAMIC_DEBUG_CORE
@@ -255,7 +255,7 @@ index 22f2240..0b10a74 100644
  	  Say Y here to make BUG() panics output the file name and line number
  	  of the BUG call as well as the EIP and oops trace.  This aids
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 975e650..aa8fb23 100644
+index a5892bc..ac0c16a 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
 @@ -5408,11 +5408,25 @@ static void tcp_ofo_queue(struct sock *sk)
