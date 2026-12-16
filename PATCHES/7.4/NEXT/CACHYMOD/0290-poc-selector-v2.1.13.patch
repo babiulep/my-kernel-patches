@@ -60,7 +60,7 @@ index 9086e1f..6722d34 100644
  	bool "Kernel->user space relay support (formerly relayfs)"
  	select IRQ_WORK
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index c6ee91f..995415f 100644
+index 1bbc95a..d3d5c0e 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
 @@ -24,6 +24,12 @@
@@ -76,7 +76,7 @@ index c6ee91f..995415f 100644
  /*
   * Block a retained proxy donor, telling put_prev_task_scx() that the donor is
   * about to be dequeued and must not be reenqueued.
-@@ -7744,6 +7750,15 @@ static void scx_root_disable(struct scx_sched *sch)
+@@ -7762,6 +7768,15 @@ static void scx_root_disable(struct scx_sched *sch)
  	cpus_read_lock();
  	RCU_INIT_POINTER(scx_root, NULL);
  	scx_cid_retire_tables();
@@ -92,7 +92,7 @@ index c6ee91f..995415f 100644
  	cpus_read_unlock();
  
  	/*
-@@ -9032,6 +9047,14 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+@@ -9050,6 +9065,14 @@ static void scx_root_enable_workfn(struct kthread_work *work)
  	scx_cgroup_unlock();
  	percpu_up_write(&scx_fork_rwsem);
  
@@ -108,7 +108,7 @@ index c6ee91f..995415f 100644
  	 * All tasks are READY. Finish patching all scx_enabled() sites before
  	 * opening task_should_scx() and switching eligible tasks.
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 3e30b6b..d15efc1 100644
+index a5db34d..658da4d 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
 @@ -2349,6 +2349,11 @@ update_stats_curr_start(struct cfs_rq *cfs_rq, struct sched_entity *se)
@@ -123,7 +123,7 @@ index 3e30b6b..d15efc1 100644
  /* Check sched_smt_active before calling this to avoid overheads in fastpaths */
  static inline bool is_core_idle(int cpu)
  {
-@@ -9332,6 +9337,24 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target, int
+@@ -9366,6 +9371,24 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target, int
  	if (!sd)
  		return target;
  
@@ -148,7 +148,7 @@ index 3e30b6b..d15efc1 100644
  	if (sched_smt_active()) {
  		has_idle_core = test_idle_cores(target);
  
-@@ -9356,6 +9379,9 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target, int
+@@ -9390,6 +9413,9 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target, int
  	 * first. But prev_cpu or recent_used_cpu may also be a good candidate,
  	 * use them if possible when no idle CPU found in select_idle_cpu().
  	 */
@@ -960,7 +960,7 @@ index 0000000..dc672c4
 +#endif /* CONFIG_SYSFS */
 +#endif /* CONFIG_SCHED_POC_SELECTOR */
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 32f7655..83eebf2 100644
+index dbcc267..a79ea68 100644
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
 @@ -2488,6 +2488,105 @@ static inline struct task_group *task_group(struct task_struct *p)
@@ -1070,10 +1070,10 @@ index 32f7655..83eebf2 100644
  {
  	set_task_rq(p, cpu);
 diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-index b980145..49b767e 100644
+index 9b02e51..3a81b44 100644
 --- a/kernel/sched/topology.c
 +++ b/kernel/sched/topology.c
-@@ -3193,6 +3193,9 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att
+@@ -3188,6 +3188,9 @@ build_sched_domains(const struct cpumask *cpu_map, struct sched_domain_attr *att
  			 */
  			if (!sd->shared)
  				init_sched_domain_shared(&d, sd, SD_SHARE_LLC);

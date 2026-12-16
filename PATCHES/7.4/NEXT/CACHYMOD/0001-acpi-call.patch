@@ -1,5 +1,5 @@
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 7daef6a..25c7e5f 100644
+index 9642395..9adb02d 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
 @@ -164,6 +164,11 @@ config ACER_WIRELESS
@@ -15,7 +15,7 @@ index 7daef6a..25c7e5f 100644
  	tristate "Acer WMI Laptop Extras"
  	depends on BACKLIGHT_CLASS_DEVICE
 diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-index 405e487..f5a988f 100644
+index 4da0834..2638fc9 100644
 --- a/drivers/platform/x86/Makefile
 +++ b/drivers/platform/x86/Makefile
 @@ -4,6 +4,9 @@

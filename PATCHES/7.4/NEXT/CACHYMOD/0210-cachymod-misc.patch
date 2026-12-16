@@ -1,5 +1,5 @@
 diff --git a/Makefile b/Makefile
-index ea6faa9..fb75bc2 100644
+index 0938aa4..4b1bee8 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -817,7 +817,7 @@ ifdef need-config
@@ -116,7 +116,7 @@ index 010a720..0e6b1de 100644
  	if (ret < 0)
  		goto bad;
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
-index 90a7912..f834d29 100644
+index 20669ad..21ce0ec 100644
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
 @@ -286,6 +286,9 @@ static const struct usb_device_id usb_quirk_list[] = {
@@ -130,7 +130,7 @@ index 90a7912..f834d29 100644
  	{ USB_DEVICE(0x0471, 0x0155), .driver_info = USB_QUIRK_RESET_RESUME },
  
 diff --git a/fs/dcache.c b/fs/dcache.c
-index d5c666b..7d8fc11 100644
+index 1cd4b41..803aa25 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
 @@ -76,7 +76,7 @@
@@ -158,7 +158,7 @@ index 6e3ef89..f9a2c1c 100644
  	struct wnd_bitmap *wnd;
  
 diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index af726b9..41f5d44 100644
+index 888da05..4ee3b06 100644
 --- a/include/linux/blkdev.h
 +++ b/include/linux/blkdev.h
 @@ -690,7 +690,8 @@ enum {
@@ -172,10 +172,10 @@ index af726b9..41f5d44 100644
  void blk_queue_flag_set(unsigned int flag, struct request_queue *q);
  void blk_queue_flag_clear(unsigned int flag, struct request_queue *q);
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 2d9d3d6..6e24575 100644
+index 580df95..5ec4012 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -4898,12 +4898,15 @@ static void reweight_eevdf(struct cfs_rq *cfs_rq, struct sched_entity *se,
+@@ -4932,12 +4932,15 @@ static void reweight_eevdf(struct cfs_rq *cfs_rq, struct sched_entity *se,
  	update_load_set(&se->h_load, weight);
  
  	if (on_rq) {
@@ -193,7 +193,7 @@ index 2d9d3d6..6e24575 100644
  		if (!curr)
  			__enqueue_entity(cfs_rq, se);
  		cfs_rq->h_nr_queued++;
-@@ -8258,6 +8261,14 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -8292,6 +8295,14 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	if (!curr) {
  		reweight_eevdf(cfs_rq, se, weight, false);
  		place_entity(cfs_rq, se, flags | ENQUEUE_QUEUED);
@@ -208,7 +208,7 @@ index 2d9d3d6..6e24575 100644
  		__enqueue_entity(cfs_rq, se);
  	}
  
-@@ -15541,6 +15552,15 @@ static void switched_from_fair(struct rq *rq, struct task_struct *p)
+@@ -15590,6 +15601,15 @@ static void switched_from_fair(struct rq *rq, struct task_struct *p)
  	detach_task_cfs_rq(p);
  }
  
@@ -224,7 +224,7 @@ index 2d9d3d6..6e24575 100644
  static void switched_to_fair(struct rq *rq, struct task_struct *p)
  {
  	WARN_ON_ONCE(p->se.sched_delayed);
-@@ -15949,6 +15969,7 @@ DEFINE_SCHED_CLASS(fair) = {
+@@ -15998,6 +16018,7 @@ DEFINE_SCHED_CLASS(fair) = {
  	.prio_changed		= prio_changed_fair,
  	.switching_from		= switching_from_fair,
  	.switched_from		= switched_from_fair,
@@ -233,7 +233,7 @@ index 2d9d3d6..6e24575 100644
  
  	.get_rr_interval	= get_rr_interval_fair,
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 908d0ee..4a18c42 100644
+index 043e63f..262a1fc 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
 @@ -202,7 +202,7 @@ config DYNAMIC_DEBUG_CORE
@@ -255,7 +255,7 @@ index 908d0ee..4a18c42 100644
  	  Say Y here to make BUG() panics output the file name and line number
  	  of the BUG call as well as the EIP and oops trace.  This aids
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index a5892bc..ac0c16a 100644
+index 19e065e..d7412e2 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
 @@ -5408,11 +5408,25 @@ static void tcp_ofo_queue(struct sock *sk)

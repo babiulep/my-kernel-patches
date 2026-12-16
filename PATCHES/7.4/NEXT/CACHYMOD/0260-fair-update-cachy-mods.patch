@@ -12,7 +12,7 @@ index ce7c2b0..07915a0 100644
  	.thread_node	= LIST_HEAD_INIT(init_signals.thread_head),
  #ifdef CONFIG_AUDIT
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 6e24575..248f641 100644
+index 5ec4012..d2bfb32 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
 @@ -72,7 +72,7 @@
@@ -38,7 +38,7 @@ index 6e24575..248f641 100644
  
  static int __init setup_sched_thermal_decay_shift(char *str)
  {
-@@ -14225,7 +14224,7 @@ static inline void update_newidle_stats(struct sched_domain *sd, unsigned int su
+@@ -14278,7 +14277,7 @@ static inline void update_newidle_stats(struct sched_domain *sd, unsigned int su
  	sd->newidle_call++;
  	sd->newidle_success += success;
  
@@ -47,7 +47,7 @@ index 6e24575..248f641 100644
  		u64 now = sched_clock();
  		s64 delta = now - sd->newidle_stamp;
  		sd->newidle_stamp = now;
-@@ -14238,18 +14237,18 @@ static inline void update_newidle_stats(struct sched_domain *sd, unsigned int su
+@@ -14291,18 +14290,18 @@ static inline void update_newidle_stats(struct sched_domain *sd, unsigned int su
  			/*
  			 * ratio  delta   freq
  			 *
@@ -73,7 +73,7 @@ index 6e24575..248f641 100644
  		sd->newidle_call /= 2;
  		sd->newidle_success /= 2;
  	}
-@@ -14976,19 +14975,38 @@ static int sched_balance_newidle(struct rq *this_rq, struct rq_flags *rf)
+@@ -15029,19 +15028,38 @@ static int sched_balance_newidle(struct rq *this_rq, struct rq_flags *rf)
  		if (sd->flags & SD_BALANCE_NEWIDLE) {
  			unsigned int weight = 1;
  
