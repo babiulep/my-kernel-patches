@@ -92,12 +92,12 @@ index 0cd1eed..6d7f204 100644
  #include <linux/string_helpers.h>
  #include <linux/types.h>
 diff --git a/drivers/gpu/drm/i915/display/intel_vblank.c b/drivers/gpu/drm/i915/display/intel_vblank.c
-index 313ad78..c1b281f 100644
+index 9752216..1379dd3 100644
 --- a/drivers/gpu/drm/i915/display/intel_vblank.c
 +++ b/drivers/gpu/drm/i915/display/intel_vblank.c
 @@ -356,6 +356,21 @@ static void intel_vblank_section_exit(struct intel_display *display)
  {
- 	spin_unlock(&display->mmio.lock);
+ 	raw_spin_unlock(&display->mmio.lock);
  }
 +
 +static void intel_vblank_section_enter_irqf(struct intel_display *display, unsigned long *flags)
@@ -179,7 +179,7 @@ index 313ad78..c1b281f 100644
  
  	return position;
  }
-@@ -779,11 +803,13 @@ int intel_vblank_evade(struct intel_vblank_evade_ctx *evade)
+@@ -781,11 +805,13 @@ int intel_vblank_evade(struct intel_vblank_evade_ctx *evade)
  			break;
  		}
  

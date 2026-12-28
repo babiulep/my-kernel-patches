@@ -1,8 +1,8 @@
 diff --git a/Makefile b/Makefile
-index 0938aa4..4b1bee8 100644
+index 52d4412..c5ce2a5 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -817,7 +817,7 @@ ifdef need-config
+@@ -820,7 +820,7 @@ ifdef need-config
  include $(objtree)/include/config/auto.conf
  endif
  
@@ -255,10 +255,10 @@ index 043e63f..262a1fc 100644
  	  Say Y here to make BUG() panics output the file name and line number
  	  of the BUG call as well as the EIP and oops trace.  This aids
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 19e065e..d7412e2 100644
+index 21de479..47a8e92 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -5408,11 +5408,25 @@ static void tcp_ofo_queue(struct sock *sk)
+@@ -5417,11 +5417,25 @@ static void tcp_ofo_queue(struct sock *sk)
  static bool tcp_prune_ofo_queue(struct sock *sk, const struct sk_buff *in_skb);
  static int tcp_prune_queue(struct sock *sk, const struct sk_buff *in_skb);
  

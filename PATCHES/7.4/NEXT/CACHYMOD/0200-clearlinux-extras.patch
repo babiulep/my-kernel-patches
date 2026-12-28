@@ -298,10 +298,10 @@ index 3bcc03f..43f7943 100644
  #define BOND_DEFAULT_TX_QUEUES 16   /* Default number of tx queues per device */
  
 diff --git a/init/Kconfig b/init/Kconfig
-index 2a01d65..9086e1f 100644
+index 37527af..479e8e9 100644
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1581,7 +1581,7 @@ menuconfig EXPERT
+@@ -1582,7 +1582,7 @@ menuconfig EXPERT
  	  Only use this if you really know what you are doing.
  
  config UID16

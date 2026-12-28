@@ -2040,10 +2040,10 @@ index 0000000..e55d966
 +MODULE_DESCRIPTION(ADIOS_PROGNAME);
 \ No newline at end of file
 diff --git a/block/elevator.c b/block/elevator.c
-index 549cf51..7bfd590 100644
+index 5028584..f35a378 100644
 --- a/block/elevator.c
 +++ b/block/elevator.c
-@@ -754,6 +754,14 @@ void elevator_set_default(struct request_queue *q)
+@@ -757,6 +757,14 @@ void elevator_set_default(struct request_queue *q)
  	if (q->tag_set->flags & BLK_MQ_F_NO_SCHED_BY_DEFAULT)
  		return;
  
@@ -2058,7 +2058,7 @@ index 549cf51..7bfd590 100644
  	/*
  	 * For single queue devices, default to using mq-deadline. If we
  	 * have multiple queues or mq-deadline is not available, default
-@@ -763,13 +771,10 @@ void elevator_set_default(struct request_queue *q)
+@@ -766,13 +774,10 @@ void elevator_set_default(struct request_queue *q)
  	if (!ctx.type)
  		return;
  

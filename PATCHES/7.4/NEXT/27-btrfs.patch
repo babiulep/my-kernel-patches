@@ -1,8 +1,8 @@
 diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
-index ca0311e..f2699ac 100644
+index 14fefb0..f65d45c 100644
 --- a/fs/btrfs/direct-io.c
 +++ b/fs/btrfs/direct-io.c
-@@ -936,6 +936,13 @@ relock:
+@@ -1018,6 +1018,13 @@ relock:
  		goto relock;
  	}
  

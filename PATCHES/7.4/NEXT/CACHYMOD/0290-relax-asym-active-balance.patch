@@ -1,0 +1,122 @@
+diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
+index ead9fed..8f43b59 100644
+--- a/Documentation/admin-guide/sysctl/kernel.rst
++++ b/Documentation/admin-guide/sysctl/kernel.rst
+@@ -1294,6 +1294,22 @@ latency-sensitive workloads such as gaming.
+ 
+ 1: Enabled (enforces full idle-core checks on wakeup and asymmetric packing).
+ 
++sched_relax_asym_enabled
++========================
++
++Relaxes newly-idle (``CPU_NEWLY_IDLE``) asymmetric active load balancing
++outside of SMT sibling domains (``!(sd->flags & SD_SHARE_CPUCAPACITY)``)
++for all tasks.
++
++When enabled (1), the scheduler skips cross-core and cross-CCD newly-idle
++asymmetric active migrations (``asym_active_balance()``) even for unpinned
++tasks, avoiding stop-machine preemption spikes while preserving primary
++SMT sibling preference, periodic idle balancing, and wakeup placement.
++
++0: Disabled (default; active for unpinned tasks, skipped for pinned tasks).
++
++1: Enabled (skips non-SMT newly-idle active balance for all tasks).
++
+ sched_schedstats
+ ================
+ 
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 1ceaf9f..d5eedbb 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -13826,9 +13826,40 @@ asym_active_balance(struct lb_env *env)
+ 	 * the lower priority @env::dst_cpu help it. Do not follow
+ 	 * CPU priority.
+ 	 */
+-	return env->idle && sched_use_asym_prio(env->sd, env->dst_cpu) &&
+-	       (sched_asym_prefer(env->dst_cpu, env->src_cpu) ||
+-		!sched_use_asym_prio(env->sd, env->src_cpu));
++	if (env->idle && sched_use_asym_prio(env->sd, env->dst_cpu) &&
++	    (sched_asym_prefer(env->dst_cpu, env->src_cpu) ||
++	     !sched_use_asym_prio(env->sd, env->src_cpu))) {
++
++		if (env->idle == CPU_NEWLY_IDLE &&
++		    !(env->sd->flags & SD_SHARE_CPUCAPACITY)) {
++			struct task_struct *p;
++
++			/*
++			 * When sched_relax_asym_enabled=1, skip cross-core
++			 * and cross-CCD newly-idle asymmetric active balance
++			 * for all tasks while allowing SMT sibling -> primary
++			 * core rescue.
++			 */
++			if (sched_relax_asym_active())
++				return false;
++
++			/*
++			 * Skip cross-core or cross-CCD newly-idle asymmetric
++			 * active balance for tasks with restricted affinity.
++			 * When pinned to a subset of CPUs, higher-priority
++			 * sched_groups may appear to have idle capacity on
++			 * excluded CPUs, causing futile active balance runs
++			 * and unwanted LLC migrations.
++			 */
++			p = READ_ONCE(env->src_rq->curr);
++			if (p && p->nr_cpus_allowed < num_online_cpus())
++				return false;
++		}
++
++		return true;
++	}
++
++	return false;
+ }
+ 
+ static inline bool
+diff --git a/kernel/sched/idlecore.c b/kernel/sched/idlecore.c
+index a924567..e01eed1 100644
+--- a/kernel/sched/idlecore.c
++++ b/kernel/sched/idlecore.c
+@@ -8,6 +8,7 @@
+ #include "idlecore.h"
+ 
+ DEFINE_STATIC_KEY_FALSE(sched_idlecore_enabled);
++DEFINE_STATIC_KEY_FALSE(sched_relax_asym_enabled);
+ 
+ #ifdef CONFIG_SYSCTL
+ static const struct ctl_table sched_idlecore_sysctls[] = {
+@@ -18,6 +19,13 @@ static const struct ctl_table sched_idlecore_sysctls[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= proc_do_static_key,
+ 	},
++	{
++		.procname	= "sched_relax_asym_enabled",
++		.data		= &sched_relax_asym_enabled.key,
++		.maxlen		= sizeof(int),
++		.mode		= 0644,
++		.proc_handler	= proc_do_static_key,
++	},
+ };
+ 
+ static int __init sched_idlecore_sysctl_init(void)
+diff --git a/kernel/sched/idlecore.h b/kernel/sched/idlecore.h
+index 01ed7ed..623141c 100644
+--- a/kernel/sched/idlecore.h
++++ b/kernel/sched/idlecore.h
+@@ -5,10 +5,16 @@
+ #include <linux/jump_label.h>
+ 
+ DECLARE_STATIC_KEY_FALSE(sched_idlecore_enabled);
++DECLARE_STATIC_KEY_FALSE(sched_relax_asym_enabled);
+ 
+ static inline bool sched_idlecore_active(void)
+ {
+ 	return static_branch_unlikely(&sched_idlecore_enabled);
+ }
+ 
++static inline bool sched_relax_asym_active(void)
++{
++	return static_branch_unlikely(&sched_relax_asym_enabled);
++}
++
+ #endif /* _KERNEL_SCHED_IDLECORE_H */
