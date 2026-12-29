@@ -7,6 +7,9 @@ These are based on the following patch series:
 - [cachyos](https://github.com/CachyOS/kernel-patches.git)  
 - [cachymod](https://github.com/marioroy/cachymod)
 
+## 2026-12-29
+- NEXT+TIP: still some offsets but basically the same patches
+
 ## 2026-12-28
 - NEXT: fix offsets + update PoC Selector to v3.1.0
 

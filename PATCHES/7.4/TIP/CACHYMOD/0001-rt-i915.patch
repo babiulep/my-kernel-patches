@@ -11,10 +11,10 @@ index 71426b9..a0c53fc 100644
  	select INTERVAL_TREE
  	# we need shmfs for the swappable backing store, and in particular
 diff --git a/drivers/gpu/drm/i915/display/intel_crtc.c b/drivers/gpu/drm/i915/display/intel_crtc.c
-index 10ed9bd..908cf81 100644
+index 139c9da..4630422 100644
 --- a/drivers/gpu/drm/i915/display/intel_crtc.c
 +++ b/drivers/gpu/drm/i915/display/intel_crtc.c
-@@ -633,7 +633,8 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
+@@ -635,7 +635,8 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
  	 */
  	intel_psr_wait_for_idle_locked(new_crtc_state);
  
@@ -24,7 +24,7 @@ index 10ed9bd..908cf81 100644
  
  	crtc->debug.min_vbl = evade.min;
  	crtc->debug.max_vbl = evade.max;
-@@ -651,7 +652,8 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
+@@ -653,7 +654,8 @@ void intel_pipe_update_start(struct intel_atomic_state *state,
  	return;
  
  irq_disable:
@@ -34,7 +34,7 @@ index 10ed9bd..908cf81 100644
  }
  
  #if IS_ENABLED(CONFIG_DRM_I915_DEBUG_VBLANK_EVADE)
-@@ -798,7 +800,8 @@ void intel_pipe_update_end(struct intel_atomic_state *state,
+@@ -804,7 +806,8 @@ void intel_pipe_update_end(struct intel_atomic_state *state,
  	     !new_crtc_state->vrr.enable))
  		intel_vrr_send_push(NULL, new_crtc_state);
  
@@ -45,10 +45,10 @@ index 10ed9bd..908cf81 100644
  	if (intel_parent_vgpu_active(display))
  		goto out;
 diff --git a/drivers/gpu/drm/i915/display/intel_cursor.c b/drivers/gpu/drm/i915/display/intel_cursor.c
-index 4afd275..0a7d681 100644
+index 2f33a05..d61c4db 100644
 --- a/drivers/gpu/drm/i915/display/intel_cursor.c
 +++ b/drivers/gpu/drm/i915/display/intel_cursor.c
-@@ -1037,13 +1037,15 @@ intel_legacy_cursor_update(struct drm_plane *_plane,
+@@ -1039,13 +1039,15 @@ intel_legacy_cursor_update(struct drm_plane *_plane,
  		 */
  		intel_psr_wait_for_idle_locked(crtc_state);
  
@@ -66,7 +66,7 @@ index 4afd275..0a7d681 100644
  	}
  
  	/*
-@@ -1069,7 +1071,8 @@ intel_legacy_cursor_update(struct drm_plane *_plane,
+@@ -1071,7 +1073,8 @@ intel_legacy_cursor_update(struct drm_plane *_plane,
  
  	end_vbl_count = intel_crtc_get_vblank_counter(joined_pipe_state[0].crtc);
  
@@ -77,7 +77,7 @@ index 4afd275..0a7d681 100644
  	if (start_vbl_count != end_vbl_count)
  		drm_err(display->drm,
 diff --git a/drivers/gpu/drm/i915/display/intel_display_trace.h b/drivers/gpu/drm/i915/display/intel_display_trace.h
-index 504d105..a974fed 100644
+index 0cd1eed..6d7f204 100644
 --- a/drivers/gpu/drm/i915/display/intel_display_trace.h
 +++ b/drivers/gpu/drm/i915/display/intel_display_trace.h
 @@ -13,6 +13,10 @@
@@ -92,12 +92,12 @@ index 504d105..a974fed 100644
  #include <linux/string_helpers.h>
  #include <linux/types.h>
 diff --git a/drivers/gpu/drm/i915/display/intel_vblank.c b/drivers/gpu/drm/i915/display/intel_vblank.c
-index 28d8119..a329e93 100644
+index 9752216..1379dd3 100644
 --- a/drivers/gpu/drm/i915/display/intel_vblank.c
 +++ b/drivers/gpu/drm/i915/display/intel_vblank.c
-@@ -316,6 +316,21 @@ static void intel_vblank_section_exit(struct intel_display *display)
- 	struct intel_uncore *uncore = to_intel_uncore(display->drm);
- 	spin_unlock(&uncore->lock);
+@@ -356,6 +356,21 @@ static void intel_vblank_section_exit(struct intel_display *display)
+ {
+ 	raw_spin_unlock(&display->mmio.lock);
  }
 +
 +static void intel_vblank_section_enter_irqf(struct intel_display *display, unsigned long *flags)
@@ -117,7 +117,7 @@ index 28d8119..a329e93 100644
  #else
  static void intel_vblank_section_enter(struct intel_display *display)
  {
-@@ -324,6 +339,17 @@ static void intel_vblank_section_enter(struct intel_display *display)
+@@ -364,6 +379,17 @@ static void intel_vblank_section_enter(struct intel_display *display)
  static void intel_vblank_section_exit(struct intel_display *display)
  {
  }
@@ -135,7 +135,7 @@ index 28d8119..a329e93 100644
  #endif
  
  static bool i915_get_crtc_scanoutpos(struct drm_crtc *_crtc,
-@@ -360,10 +386,10 @@ static bool i915_get_crtc_scanoutpos(struct drm_crtc *_crtc,
+@@ -400,10 +426,10 @@ static bool i915_get_crtc_scanoutpos(struct drm_crtc *_crtc,
  	 * timing critical raw register reads, potentially with
  	 * preemption disabled, so the following code must not block.
  	 */
@@ -149,7 +149,7 @@ index 28d8119..a329e93 100644
  
  	/* Get optional system timestamp before query. */
  	if (stime)
-@@ -427,10 +453,10 @@ static bool i915_get_crtc_scanoutpos(struct drm_crtc *_crtc,
+@@ -470,10 +496,10 @@ static bool i915_get_crtc_scanoutpos(struct drm_crtc *_crtc,
  	if (etime)
  		*etime = ktime_get();
  
@@ -163,7 +163,7 @@ index 28d8119..a329e93 100644
  
  	/*
  	 * While in vblank, position will be negative
-@@ -468,13 +494,11 @@ int intel_get_crtc_scanline(struct intel_crtc *crtc)
+@@ -511,13 +537,11 @@ int intel_get_crtc_scanline(struct intel_crtc *crtc)
  	unsigned long irqflags;
  	int position;
  
@@ -179,7 +179,7 @@ index 28d8119..a329e93 100644
  
  	return position;
  }
-@@ -764,11 +788,13 @@ int intel_vblank_evade(struct intel_vblank_evade_ctx *evade)
+@@ -781,11 +805,13 @@ int intel_vblank_evade(struct intel_vblank_evade_ctx *evade)
  			break;
  		}
  

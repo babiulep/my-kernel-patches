@@ -1,10 +1,10 @@
 diff --git a/Makefile b/Makefile
-index 03c71a6..aa4a8d2 100644
+index c5ce2a5..2ee6c68 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -977,6 +977,40 @@ KBUILD_CFLAGS	+= $(CONFIG_CC_OPT_ALLOW_STORE_DATA_RACES_PARAM)
+@@ -955,6 +955,63 @@ KBUILD_RUSTFLAGS += -Coverflow-checks=$(if $(CONFIG_RUST_OVERFLOW_CHECKS),y,n)
+ # Tell gcc to never replace conditional load with a non-conditional one
  KBUILD_CFLAGS	+= $(CONFIG_CC_OPT_NO_ALLOW_STORE_DATA_RACES)
- endif
  
 +ifdef CONFIG_CC_IS_CLANG
 +    # =========================================================
@@ -40,14 +40,37 @@ index 03c71a6..aa4a8d2 100644
 +    endif
 +endif
 +
++ifdef CONFIG_CC_IS_CLANG
++    # =========================================================
++    # LTO-Enabled Environments
++    # =========================================================
++    ifdef CONFIG_LTO_CLANG
++        KBUILD_CFLAGS += -mllvm=-inline-cold-callsite-threshold=50
++
++        # Thin-LTO / Distributed Thin-LTO Specific Rules
++        # Scale jobs via 2.6 * sqrt(nproc) to prevent CPU oversubscription,
++        # as make -j and ld.lld's Thin-LTO pool do not coordinate.
++        ifeq ($(or $(CONFIG_LTO_CLANG_THIN),$(CONFIG_LTO_CLANG_THIN_DIST)),y)
++        THINLTO_JOBS := $(shell nproc | awk '{print int(2.6 * sqrt($$1))}')
++        KBUILD_CFLAGS += -mllvm=-inline-threshold=300
++        KBUILD_LDFLAGS += --thinlto-jobs=$(THINLTO_JOBS)
++        endif
++
++        # Full-LTO Specific Rules
++        ifdef CONFIG_LTO_CLANG_FULL
++        KBUILD_CFLAGS += -mllvm=-inline-threshold=260
++        endif
++    endif
++endif
++
  ifdef CONFIG_READABLE_ASM
  # Disable optimizations that make assembler listings hard to read.
  # reorder blocks reorders the control in the function
 diff --git a/kernel/time/hrtimer.c b/kernel/time/hrtimer.c
-index d48ffa4..406aee8 100644
+index be63b5f..a69d084 100644
 --- a/kernel/time/hrtimer.c
 +++ b/kernel/time/hrtimer.c
-@@ -2433,7 +2433,7 @@ int nanosleep_copyout(struct restart_block *restart, struct timespec64 *ts)
+@@ -2463,7 +2463,7 @@ int nanosleep_copyout(struct restart_block *restart, struct timespec64 *ts)
  	return -ERESTART_RESTARTBLOCK;
  }
  

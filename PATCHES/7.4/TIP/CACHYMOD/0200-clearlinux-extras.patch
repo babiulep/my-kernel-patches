@@ -1,8 +1,8 @@
 diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
-index ff90a8f..6225007 100644
+index 289179c..a7fab4b 100644
 --- a/arch/x86/Kconfig
 +++ b/arch/x86/Kconfig
-@@ -1226,7 +1226,7 @@ config VM86
+@@ -1239,7 +1239,7 @@ config VM86
  	default X86_LEGACY_VM86
  
  config X86_16BIT
@@ -11,7 +11,7 @@ index ff90a8f..6225007 100644
  	default y
  	depends on MODIFY_LDT_SYSCALL
  	help
-@@ -1244,7 +1244,7 @@ config X86_ESPFIX64
+@@ -1257,7 +1257,7 @@ config X86_ESPFIX64
  	depends on X86_16BIT && X86_64
  
  config X86_VSYSCALL_EMULATION
@@ -20,7 +20,7 @@ index ff90a8f..6225007 100644
  	default y
  	depends on X86_64
  	help
-@@ -2245,7 +2245,7 @@ config CMDLINE_OVERRIDE
+@@ -2222,7 +2222,7 @@ config CMDLINE_OVERRIDE
  	  be set to 'N' under normal conditions.
  
  config MODIFY_LDT_SYSCALL
@@ -43,7 +43,7 @@ index c95c3aa..1ff7a2e 100644
  	help
  	  Write kernel log output directly into the VGA buffer or to a serial
 diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
-index 1c7b5d2..7b6ae77 100644
+index 82182af..3de9476 100644
 --- a/arch/x86/include/asm/msr-index.h
 +++ b/arch/x86/include/asm/msr-index.h
 @@ -598,7 +598,7 @@
@@ -204,13 +204,13 @@ index 6779293..f83fa21 100644
  		value1 = clocksource_acpi_pm.read(&clocksource_acpi_pm);
  		for (i = 0; i < ACPI_PM_READ_CHECKS; i++) {
 diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
-index 897e825..ff5f067 100644
+index 805d47f..0300b73 100644
 --- a/drivers/cpufreq/intel_pstate.c
 +++ b/drivers/cpufreq/intel_pstate.c
-@@ -382,6 +382,13 @@ static void intel_pstate_set_itmt_prio(int cpu)
- 	 * update them at any time after it has been called.
- 	 */
- 	sched_set_itmt_core_prio(cppc_perf.highest_perf, cpu);
+@@ -376,6 +376,14 @@ static void intel_pstate_set_itmt_prio(int cpu)
+ 	if (ret || cppc_perf.highest_perf == CPPC_MAX_PERF)
+ 		cppc_perf.highest_perf = HWP_HIGHEST_PERF(READ_ONCE(all_cpu_data[cpu]->hwp_cap_cached));
+ 
 +	/*
 +	 * On some systems with overclocking enabled, CPPC.highest_perf is hardcoded to 0xff.
 +	 * In this case we can't use CPPC.highest_perf to enable ITMT.
@@ -218,9 +218,10 @@ index 897e825..ff5f067 100644
 +	 */
 +	if (cppc_perf.highest_perf == 0xff)
 +		cppc_perf.highest_perf = HWP_HIGHEST_PERF(READ_ONCE(all_cpu_data[cpu]->hwp_cap_cached));
- 
- 	if (max_highest_perf <= min_highest_perf) {
- 		if (cppc_perf.highest_perf > max_highest_perf)
++ 
+ 	/*
+ 	 * The priorities can be set regardless of whether or not
+ 	 * sched_set_itmt_support(true) has been called and it is valid to
 diff --git a/drivers/net/dummy.c b/drivers/net/dummy.c
 index 36a4e85..1ec479e 100644
 --- a/drivers/net/dummy.c
@@ -235,10 +236,10 @@ index 36a4e85..1ec479e 100644
  /* fake multicast ability */
  static int set_multicast_list(struct net_device *dev,
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2ab..bc3345a 100644
+index ab4d405..1e18b91 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -65,7 +65,7 @@ struct pci_pme_device {
+@@ -67,7 +67,7 @@ struct pci_pme_device {
  	struct pci_dev *dev;
  };
  
@@ -261,10 +262,10 @@ index e36cd94..67b966c 100644
  	help
  	  This option enables support for performing core dumps. You almost
 diff --git a/include/net/sock.h b/include/net/sock.h
-index 3144efa..0cf0e09 100644
+index cf1aa57..567fcd7 100644
 --- a/include/net/sock.h
 +++ b/include/net/sock.h
-@@ -1647,10 +1647,17 @@ static inline void sk_mem_charge(struct sock *sk, int size)
+@@ -1673,10 +1673,17 @@ static inline void sk_mem_charge(struct sock *sk, int size)
  
  static inline void sk_mem_uncharge(struct sock *sk, int size)
  {
@@ -297,10 +298,10 @@ index 3bcc03f..43f7943 100644
  #define BOND_DEFAULT_TX_QUEUES 16   /* Default number of tx queues per device */
  
 diff --git a/init/Kconfig b/init/Kconfig
-index 586f97a..3bf4e70 100644
+index 37527af..479e8e9 100644
 --- a/init/Kconfig
 +++ b/init/Kconfig
-@@ -1577,7 +1577,7 @@ menuconfig EXPERT
+@@ -1582,7 +1582,7 @@ menuconfig EXPERT
  	  Only use this if you really know what you are doing.
  
  config UID16
@@ -324,10 +325,10 @@ index b088021..f050a1a 100644
  	md_run_setup();
  
 diff --git a/init/main.c b/init/main.c
-index f147803..55095a9 100644
+index 377587e..627e5a1 100644
 --- a/init/main.c
 +++ b/init/main.c
-@@ -1369,10 +1369,13 @@ static __init_or_module void
+@@ -1360,10 +1360,13 @@ static __init_or_module void
  trace_initcall_finish_cb(void *data, initcall_t fn, int ret)
  {
  	ktime_t rettime, *calltime = data;
@@ -344,10 +345,10 @@ index f147803..55095a9 100644
  
  static __init_or_module void
 diff --git a/kernel/locking/rwsem.c b/kernel/locking/rwsem.c
-index b9c180a..e4d7c04 100644
+index 828b271..9b25a5a 100644
 --- a/kernel/locking/rwsem.c
 +++ b/kernel/locking/rwsem.c
-@@ -770,6 +770,7 @@ rwsem_spin_on_owner(struct rw_semaphore *sem)
+@@ -772,6 +772,7 @@ rwsem_spin_on_owner(struct rw_semaphore *sem)
  	struct task_struct *new, *owner;
  	unsigned long flags, new_flags;
  	enum owner_state state;
@@ -355,7 +356,7 @@ index b9c180a..e4d7c04 100644
  
  	lockdep_assert_preemption_disabled();
  
-@@ -806,7 +807,8 @@ rwsem_spin_on_owner(struct rw_semaphore *sem)
+@@ -808,7 +809,8 @@ rwsem_spin_on_owner(struct rw_semaphore *sem)
  			break;
  		}
  
@@ -366,7 +367,7 @@ index b9c180a..e4d7c04 100644
  
  	return state;
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638..bf59a01 100644
+index ad803ac..043e63f 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
 @@ -210,7 +210,7 @@ config SYMBOLIC_ERRNAME
@@ -378,7 +379,7 @@ index 2d22638..bf59a01 100644
  	depends on BUG && (GENERIC_BUG || HAVE_DEBUG_BUGVERBOSE)
  	default y
  	help
-@@ -954,7 +954,7 @@ config DEBUG_NOMMU_REGIONS
+@@ -945,7 +945,7 @@ config DEBUG_NOMMU_REGIONS
  	  regions to be regularly checked for invalid topology.
  
  config DEBUG_MEMORY_INIT
@@ -388,7 +389,7 @@ index 2d22638..bf59a01 100644
  	help
  	  Enable this for additional checks during memory initialisation.
 diff --git a/mm/Kconfig.debug b/mm/Kconfig.debug
-index 9ae7522..30291d1 100644
+index 1c43b6a..830b0ea 100644
 --- a/mm/Kconfig.debug
 +++ b/mm/Kconfig.debug
 @@ -47,7 +47,7 @@ config DEBUG_PAGEALLOC_ENABLE_DEFAULT
@@ -397,6 +398,6 @@ index 9ae7522..30291d1 100644
  	default y
 -	bool "Enable SLUB debugging support" if EXPERT
 +	bool "Enable SLUB debugging support"
- 	depends on SYSFS && !SLUB_TINY
+ 	depends on SYSFS
  	select STACKDEPOT if STACKTRACE_SUPPORT
  	help

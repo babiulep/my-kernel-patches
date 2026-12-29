@@ -1,8 +1,8 @@
 diff --git a/Makefile b/Makefile
-index ad07446..03c71a6 100644
+index 52d4412..c5ce2a5 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -817,7 +817,7 @@ ifdef need-config
+@@ -820,7 +820,7 @@ ifdef need-config
  include $(objtree)/include/config/auto.conf
  endif
  
@@ -66,10 +66,10 @@ index e5db1ee..76432d4 100644
  	dd->fifo_batch = fifo_batch;
  	dd->prio_aging_expire = prio_aging_expire;
 diff --git a/drivers/acpi/processor_idle.c b/drivers/acpi/processor_idle.c
-index e113bcb..0439dc3 100644
+index 264739a..ccdd9f1 100644
 --- a/drivers/acpi/processor_idle.c
 +++ b/drivers/acpi/processor_idle.c
-@@ -524,8 +524,11 @@ static __cpuidle void io_idle(unsigned long addr)
+@@ -528,8 +528,11 @@ static __cpuidle void io_idle(unsigned long addr)
  	inb(addr);
  
  #ifdef	CONFIG_X86
@@ -84,7 +84,7 @@ index e113bcb..0439dc3 100644
  	/*
  	 * Modern (>=Nehalem) Intel systems use ACPI via intel_idle,
 diff --git a/drivers/cpufreq/cpufreq_ondemand.c b/drivers/cpufreq/cpufreq_ondemand.c
-index 9942dbb..0c8782f 100644
+index 7386d04..dc87f99 100644
 --- a/drivers/cpufreq/cpufreq_ondemand.c
 +++ b/drivers/cpufreq/cpufreq_ondemand.c
 @@ -18,10 +18,10 @@
@@ -102,10 +102,10 @@ index 9942dbb..0c8782f 100644
  #define MAX_FREQUENCY_UP_THRESHOLD		(100)
  
 diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 02038a9..d1f7fc1 100644
+index 010a720..0e6b1de 100644
 --- a/drivers/md/dm-crypt.c
 +++ b/drivers/md/dm-crypt.c
-@@ -3259,6 +3259,9 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+@@ -3263,6 +3263,9 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  			goto bad;
  	}
  
@@ -116,10 +116,10 @@ index 02038a9..d1f7fc1 100644
  	if (ret < 0)
  		goto bad;
 diff --git a/drivers/usb/core/quirks.c b/drivers/usb/core/quirks.c
-index a4bcbe9..c74bf91 100644
+index 20669ad..21ce0ec 100644
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -277,6 +277,9 @@ static const struct usb_device_id usb_quirk_list[] = {
+@@ -286,6 +286,9 @@ static const struct usb_device_id usb_quirk_list[] = {
  	/* Logitech Harmony 700-series */
  	{ USB_DEVICE(0x046d, 0xc122), .driver_info = USB_QUIRK_DELAY_INIT },
  
@@ -130,7 +130,7 @@ index a4bcbe9..c74bf91 100644
  	{ USB_DEVICE(0x0471, 0x0155), .driver_info = USB_QUIRK_RESET_RESUME },
  
 diff --git a/fs/dcache.c b/fs/dcache.c
-index ba17f49..d7607af 100644
+index 1cd4b41..803aa25 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
 @@ -76,7 +76,7 @@
@@ -158,10 +158,10 @@ index 6e3ef89..f9a2c1c 100644
  	struct wnd_bitmap *wnd;
  
 diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 2157531..c3d028d 100644
+index 888da05..4ee3b06 100644
 --- a/include/linux/blkdev.h
 +++ b/include/linux/blkdev.h
-@@ -685,7 +685,8 @@ enum {
+@@ -690,7 +690,8 @@ enum {
  	QUEUE_FLAG_MAX
  };
  
@@ -172,10 +172,10 @@ index 2157531..c3d028d 100644
  void blk_queue_flag_set(unsigned int flag, struct request_queue *q);
  void blk_queue_flag_clear(unsigned int flag, struct request_queue *q);
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 731d781..e91b512 100644
+index 580df95..5ec4012 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -4898,12 +4898,15 @@ static void reweight_eevdf(struct cfs_rq *cfs_rq, struct sched_entity *se,
+@@ -4932,12 +4932,15 @@ static void reweight_eevdf(struct cfs_rq *cfs_rq, struct sched_entity *se,
  	update_load_set(&se->h_load, weight);
  
  	if (on_rq) {
@@ -193,7 +193,7 @@ index 731d781..e91b512 100644
  		if (!curr)
  			__enqueue_entity(cfs_rq, se);
  		cfs_rq->h_nr_queued++;
-@@ -8258,6 +8261,14 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+@@ -8292,6 +8295,14 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
  	if (!curr) {
  		reweight_eevdf(cfs_rq, se, weight, false);
  		place_entity(cfs_rq, se, flags | ENQUEUE_QUEUED);
@@ -208,7 +208,7 @@ index 731d781..e91b512 100644
  		__enqueue_entity(cfs_rq, se);
  	}
  
-@@ -15541,6 +15552,15 @@ static void switched_from_fair(struct rq *rq, struct task_struct *p)
+@@ -15590,6 +15601,15 @@ static void switched_from_fair(struct rq *rq, struct task_struct *p)
  	detach_task_cfs_rq(p);
  }
  
@@ -224,7 +224,7 @@ index 731d781..e91b512 100644
  static void switched_to_fair(struct rq *rq, struct task_struct *p)
  {
  	WARN_ON_ONCE(p->se.sched_delayed);
-@@ -15949,6 +15969,7 @@ DEFINE_SCHED_CLASS(fair) = {
+@@ -15998,6 +16018,7 @@ DEFINE_SCHED_CLASS(fair) = {
  	.prio_changed		= prio_changed_fair,
  	.switching_from		= switching_from_fair,
  	.switched_from		= switched_from_fair,
@@ -233,7 +233,7 @@ index 731d781..e91b512 100644
  
  	.get_rr_interval	= get_rr_interval_fair,
 diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index bf59a01..f950300 100644
+index 043e63f..262a1fc 100644
 --- a/lib/Kconfig.debug
 +++ b/lib/Kconfig.debug
 @@ -202,7 +202,7 @@ config DYNAMIC_DEBUG_CORE
@@ -255,10 +255,10 @@ index bf59a01..f950300 100644
  	  Say Y here to make BUG() panics output the file name and line number
  	  of the BUG call as well as the EIP and oops trace.  This aids
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index d9a66a1..82596ec 100644
+index 21de479..47a8e92 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -5402,11 +5402,25 @@ static void tcp_ofo_queue(struct sock *sk)
+@@ -5417,11 +5417,25 @@ static void tcp_ofo_queue(struct sock *sk)
  static bool tcp_prune_ofo_queue(struct sock *sk, const struct sk_buff *in_skb);
  static int tcp_prune_queue(struct sock *sk, const struct sk_buff *in_skb);
  
@@ -284,25 +284,4 @@ index d9a66a1..82596ec 100644
 +	return rmem + skb->len <= sk->sk_rcvbuf;
  }
  
- static int tcp_try_rmem_schedule(struct sock *sk, const struct sk_buff *skb,
-diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
-index 19e96b3..656bbf1 100644
---- a/scripts/Makefile.lib
-+++ b/scripts/Makefile.lib
-@@ -476,13 +476,13 @@ quiet_cmd_xzmisc = XZMISC  $@
- # be used because it would require zstd to allocate a 128 MB buffer.
- 
- quiet_cmd_zstd = ZSTD    $@
--      cmd_zstd = cat $(real-prereqs) | $(ZSTD) -19 > $@
-+      cmd_zstd = cat $(real-prereqs) | $(ZSTD) -6 > $@
- 
- quiet_cmd_zstd22 = ZSTD22  $@
--      cmd_zstd22 = cat $(real-prereqs) | $(ZSTD) -22 --ultra > $@
-+      cmd_zstd22 = cat $(real-prereqs) | $(ZSTD) -6 --ultra > $@
- 
- quiet_cmd_zstd22_with_size = ZSTD22  $@
--      cmd_zstd22_with_size = { cat $(real-prereqs) | $(ZSTD) -22 --ultra; $(size_append); } > $@
-+      cmd_zstd22_with_size = { cat $(real-prereqs) | $(ZSTD) -6 --ultra; $(size_append); } > $@
- 
- # ASM offsets
- # ---------------------------------------------------------------------------
+ /* Return SKB_NOT_DROPPED_YET if @skb can be queued, or the drop reason. */

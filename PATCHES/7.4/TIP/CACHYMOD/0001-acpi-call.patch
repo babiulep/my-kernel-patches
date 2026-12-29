@@ -1,8 +1,8 @@
 diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 9ce384e..395544e 100644
+index 8097f51..7e40fff 100644
 --- a/drivers/platform/x86/Kconfig
 +++ b/drivers/platform/x86/Kconfig
-@@ -155,6 +155,11 @@ config ACER_WIRELESS
+@@ -180,6 +180,11 @@ config ACER_WIRELESS
            If you choose to compile this driver as a module the module will be
            called acer-wireless.
  
@@ -15,7 +15,7 @@ index 9ce384e..395544e 100644
  	tristate "Acer WMI Laptop Extras"
  	depends on BACKLIGHT_CLASS_DEVICE
 diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
-index 2290572..54142cd 100644
+index fb4bc23..daf9c54 100644
 --- a/drivers/platform/x86/Makefile
 +++ b/drivers/platform/x86/Makefile
 @@ -4,6 +4,9 @@

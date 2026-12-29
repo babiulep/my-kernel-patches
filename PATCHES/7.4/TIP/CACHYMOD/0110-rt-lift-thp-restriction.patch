@@ -12,10 +12,10 @@ index 8f0dee8..aa2e1af 100644
  
  /*
 diff --git a/mm/Kconfig b/mm/Kconfig
-index afff1b2..ec431b1 100644
+index 2456245..f40b405 100644
 --- a/mm/Kconfig
 +++ b/mm/Kconfig
-@@ -829,7 +829,7 @@ config MM_ID
+@@ -818,7 +818,7 @@ config MM_ID
  
  menuconfig TRANSPARENT_HUGEPAGE
  	bool "Transparent Hugepage Support"
@@ -24,7 +24,7 @@ index afff1b2..ec431b1 100644
  	select COMPACTION
  	select XARRAY_MULTI
  	select MM_ID
-@@ -847,7 +847,8 @@ if TRANSPARENT_HUGEPAGE
+@@ -836,7 +836,8 @@ if TRANSPARENT_HUGEPAGE
  
  choice
  	prompt "Transparent Hugepage Support sysfs defaults"
