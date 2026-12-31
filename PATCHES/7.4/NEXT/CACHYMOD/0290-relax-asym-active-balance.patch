@@ -1,35 +1,72 @@
 diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
-index ead9fed..8f43b59 100644
+index 902e236..bfc767b 100644
 --- a/Documentation/admin-guide/sysctl/kernel.rst
 +++ b/Documentation/admin-guide/sysctl/kernel.rst
-@@ -1294,6 +1294,22 @@ latency-sensitive workloads such as gaming.
+@@ -1289,6 +1289,25 @@ latency-sensitive workloads such as gaming.
  
- 1: Enabled (enforces full idle-core checks on wakeup and asymmetric packing).
+ 1: Enabled (enforces full idle-core checks on wakeup).
  
 +sched_relax_asym_enabled
 +========================
 +
 +Relaxes newly-idle (``CPU_NEWLY_IDLE``) asymmetric active load balancing
-+outside of SMT sibling domains (``!(sd->flags & SD_SHARE_CPUCAPACITY)``)
-+for all tasks.
++outside of SMT sibling domains (``!(sd->flags & SD_SHARE_CPUCAPACITY)``).
 +
-+When enabled (1), the scheduler skips cross-core and cross-CCD newly-idle
-+asymmetric active migrations (``asym_active_balance()``) even for unpinned
-+tasks, avoiding stop-machine preemption spikes while preserving primary
-+SMT sibling preference, periodic idle balancing, and wakeup placement.
++By default, newly-idle asymmetric packing only targets groups that have
++at least one CPU with queued runnable tasks (``nr_running > 1``), while
++periodic idle balancing remains active for migrating sustained workloads
++to preferred cores. When this knob is enabled (1), the scheduler also
++skips cross-core and cross-CCD newly-idle asymmetric active migrations
++(``asym_active_balance()``) for overloaded groups, avoiding stop-machine
++preemption spikes while preserving primary SMT sibling preference on
++overloaded cores, periodic idle balancing, and wakeup placement.
 +
-+0: Disabled (default; active for unpinned tasks, skipped for pinned tasks).
++0: Disabled (default; active for newly-idle groups with queued tasks).
 +
-+1: Enabled (skips non-SMT newly-idle active balance for all tasks).
++1: Enabled (skips non-SMT newly-idle active balance).
 +
  sched_schedstats
  ================
  
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 1ceaf9f..d5eedbb 100644
+index 589dc48..bd9494d 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -13826,9 +13826,40 @@ asym_active_balance(struct lb_env *env)
+@@ -12475,6 +12475,7 @@ static inline void update_sg_lb_stats(struct lb_env *env,
+ {
+ 	int i, nr_running, local_group, sd_flags = env->sd->flags;
+ 	bool balancing_at_rd = !env->sd->parent;
++	bool waiting = false;
+ 
+ 	memset(sgs, 0, sizeof(*sgs));
+ 
+@@ -12522,6 +12523,9 @@ static inline void update_sg_lb_stats(struct lb_env *env,
+ 		if (balancing_at_rd && nr_running > 1)
+ 			*sg_overloaded = 1;
+ 
++		if (nr_running > 1 && rq->cfs.h_nr_runnable)
++			waiting = true;
++
+ #ifdef CONFIG_NUMA_BALANCING
+ 		/* Only fbq_classify_group() uses this to classify NUMA groups */
+ 		if (sd_flags & SD_NUMA) {
+@@ -12565,8 +12569,14 @@ static inline void update_sg_lb_stats(struct lb_env *env,
+ 	sgs->group_weight = group->group_weight;
+ 
+ 	if (!local_group) {
+-		/* Check if dst CPU is idle and preferred to this group */
++		/*
++		 * On newly-idle balance, require queued runnable tasks so
++		 * single-task groups neither trigger futile active balance
++		 * nor hide busier groups, while preserving periodic idle
++		 * migration to preferred cores.
++		 */
+ 		if (env->idle && sgs->sum_h_nr_running &&
++		    (waiting || env->idle != CPU_NEWLY_IDLE) &&
+ 		    sched_group_asym(env, sgs, group))
+ 			sgs->group_asym_packing = 1;
+ 
+@@ -13821,9 +13831,27 @@ asym_active_balance(struct lb_env *env)
  	 * the lower priority @env::dst_cpu help it. Do not follow
  	 * CPU priority.
  	 */
@@ -42,7 +79,6 @@ index 1ceaf9f..d5eedbb 100644
 +
 +		if (env->idle == CPU_NEWLY_IDLE &&
 +		    !(env->sd->flags & SD_SHARE_CPUCAPACITY)) {
-+			struct task_struct *p;
 +
 +			/*
 +			 * When sched_relax_asym_enabled=1, skip cross-core
@@ -51,18 +87,6 @@ index 1ceaf9f..d5eedbb 100644
 +			 * core rescue.
 +			 */
 +			if (sched_relax_asym_active())
-+				return false;
-+
-+			/*
-+			 * Skip cross-core or cross-CCD newly-idle asymmetric
-+			 * active balance for tasks with restricted affinity.
-+			 * When pinned to a subset of CPUs, higher-priority
-+			 * sched_groups may appear to have idle capacity on
-+			 * excluded CPUs, causing futile active balance runs
-+			 * and unwanted LLC migrations.
-+			 */
-+			p = READ_ONCE(env->src_rq->curr);
-+			if (p && p->nr_cpus_allowed < num_online_cpus())
 +				return false;
 +		}
 +

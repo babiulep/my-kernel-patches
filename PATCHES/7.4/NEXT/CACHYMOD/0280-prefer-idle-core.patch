@@ -1,16 +1,15 @@
 diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
-index 608055d..ead9fed 100644
+index 608055d..902e236 100644
 --- a/Documentation/admin-guide/sysctl/kernel.rst
 +++ b/Documentation/admin-guide/sysctl/kernel.rst
-@@ -1267,6 +1267,33 @@ Documentation/accounting/delay-accounting.rst. Enabling this feature incurs
+@@ -1267,6 +1267,28 @@ Documentation/accounting/delay-accounting.rst. Enabling this feature incurs
  a small amount of overhead in the scheduler but is useful for debugging
  and performance tuning. It is required by some tools such as iotop.
  
 +sched_idlecore_enabled
 +======================
 +
-+Enables full idle-core checks during task wakeup and stricter CPU
-+availability checks during asymmetric priority packing on SMT-capable
++Enables full idle-core checks during task wakeup on SMT-capable
 +systems.
 +
 +By default (0), task wakeups (``WF_TTWU``) retain ``prev_cpu`` whenever
@@ -18,20 +17,16 @@ index 608055d..ead9fed 100644
 +succeeds. This favors L1/L2 cache locality for bursty, sync-heavy
 +workloads such as video encoding and compilation.
 +
-+When enabled (1) and SMT is active, the scheduler:
-+
-+- Requires all SMT siblings on ``prev_cpu``'s physical core to be idle
-+  before retaining ``prev_cpu`` on task wakeup (``WF_TTWU``).
-+- Requires the destination CPU to pass ``available_idle_cpu()`` in
-+  addition to ``is_core_idle()`` before enabling asymmetric priority
-+  packing in ``sched_use_asym_prio()``.
++When enabled (1) and SMT is active, the scheduler requires all SMT
++siblings on ``prev_cpu``'s physical core to be idle before retaining
++``prev_cpu`` on task wakeup (``WF_TTWU``).
 +
 +This avoids SMT execution-unit contention for sustained compute and
 +latency-sensitive workloads such as gaming.
 +
 +0: Disabled (default, checks only the previous CPU's idle state on wakeup).
 +
-+1: Enabled (enforces full idle-core checks on wakeup and asymmetric packing).
++1: Enabled (enforces full idle-core checks on wakeup).
 +
  sched_schedstats
  ================
@@ -49,7 +44,7 @@ index b1f1a36..fc79278 100644
  obj-y += fair.o
  obj-y += build_policy.o
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 5ec4012..7eabbb2 100644
+index 5ec4012..03973fc 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
 @@ -2350,6 +2350,8 @@ update_stats_curr_start(struct cfs_rq *cfs_rq, struct sched_entity *se)
@@ -95,20 +90,6 @@ index 5ec4012..7eabbb2 100644
  
  	return new_cpu;
  }
-@@ -12053,7 +12072,12 @@ static bool sched_use_asym_prio(struct sched_domain *sd, int cpu)
- 	if (!sched_smt_active())
- 		return true;
- 
--	return sd->flags & SD_SHARE_CPUCAPACITY || is_core_idle(cpu);
-+	/*
-+	 * Require the CPU itself to be available when sched_idlecore_enabled
-+	 * is active so tasks aren't packed onto an already-busy core.
-+	 */
-+	return sd->flags & SD_SHARE_CPUCAPACITY || (is_core_idle(cpu) &&
-+	       (!sched_idlecore_active() || available_idle_cpu(cpu)));
- }
- 
- static inline bool sched_asym(struct sched_domain *sd, int dst_cpu, int src_cpu)
 diff --git b/kernel/sched/idlecore.c b/kernel/sched/idlecore.c
 new file mode 100644
 index 0000000..a924567

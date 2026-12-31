@@ -7,6 +7,9 @@ These are based on the following patch series:
 - [cachyos](https://github.com/CachyOS/kernel-patches.git)  
 - [cachymod](https://github.com/marioroy/cachymod)
 
+## 2026-12-31
+- NEXT: fix offsets + sync with CachyMod
+
 ## 2026-12-29
 - NEXT+TIP: still some offsets but basically the same patches
 

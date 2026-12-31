@@ -1,5 +1,5 @@
 diff --git a/Makefile b/Makefile
-index 52d4412..c5ce2a5 100644
+index baad182..953a1a9 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -820,7 +820,7 @@ ifdef need-config
@@ -26,7 +26,7 @@ index 4d2d2f2..633be8c 100644
  }
  #define get_cycles get_cycles
 diff --git a/block/blk-wbt.c b/block/blk-wbt.c
-index 953d400..90064c2 100644
+index 2d7e97c..5c2ccac 100644
 --- a/block/blk-wbt.c
 +++ b/block/blk-wbt.c
 @@ -798,12 +798,7 @@ void wbt_init_enable_default(struct gendisk *disk)
@@ -130,10 +130,10 @@ index 20669ad..21ce0ec 100644
  	{ USB_DEVICE(0x0471, 0x0155), .driver_info = USB_QUIRK_RESET_RESUME },
  
 diff --git a/fs/dcache.c b/fs/dcache.c
-index 1cd4b41..803aa25 100644
+index e74d72b..8584ccb 100644
 --- a/fs/dcache.c
 +++ b/fs/dcache.c
-@@ -76,7 +76,7 @@
+@@ -75,7 +75,7 @@
   * If no ancestor relationship:
   * arbitrary, since it's serialized on rename_lock
   */
@@ -143,10 +143,10 @@ index 1cd4b41..803aa25 100644
  
  unsigned long vfs_pressure_ratio(unsigned long val)
 diff --git a/fs/ntfs3/run.c b/fs/ntfs3/run.c
-index 6e3ef89..f9a2c1c 100644
+index 4625e38..723d3c1 100644
 --- a/fs/ntfs3/run.c
 +++ b/fs/ntfs3/run.c
-@@ -1180,8 +1180,8 @@ int run_unpack_ex(struct runs_tree *run, struct ntfs_sb_info *sbi, CLST ino,
+@@ -1260,8 +1260,8 @@ int run_unpack_ex(struct runs_tree *run, struct ntfs_sb_info *sbi, CLST ino,
  		  int run_buf_size)
  {
  	int ret, err;
@@ -158,7 +158,7 @@ index 6e3ef89..f9a2c1c 100644
  	struct wnd_bitmap *wnd;
  
 diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
-index 888da05..4ee3b06 100644
+index c727fac..5b5507f 100644
 --- a/include/linux/blkdev.h
 +++ b/include/linux/blkdev.h
 @@ -690,7 +690,8 @@ enum {
@@ -255,7 +255,7 @@ index 043e63f..262a1fc 100644
  	  Say Y here to make BUG() panics output the file name and line number
  	  of the BUG call as well as the EIP and oops trace.  This aids
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 21de479..47a8e92 100644
+index ac236ec..67c982a 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
 @@ -5417,11 +5417,25 @@ static void tcp_ofo_queue(struct sock *sk)

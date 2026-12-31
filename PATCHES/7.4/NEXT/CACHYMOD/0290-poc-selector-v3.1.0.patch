@@ -135,10 +135,10 @@ index 0c24961..0cdb23d 100644
  		/*
  		 * The membarrier system call requires each architecture
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 1bbc95a..4f91777 100644
+index 0e419c0..714f148 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
-@@ -7782,6 +7782,9 @@ static void scx_root_disable(struct scx_sched *sch)
+@@ -7822,6 +7822,9 @@ static void scx_root_disable(struct scx_sched *sch)
  	mutex_unlock(&scx_enable_mutex);
  
  	WARN_ON_ONCE(scx_set_enable_state(SCX_DISABLED) != SCX_DISABLING);
@@ -148,7 +148,7 @@ index 1bbc95a..4f91777 100644
  done:
  	scx_bypass(sch, false);
  }
-@@ -9125,6 +9128,10 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+@@ -9173,6 +9176,10 @@ static void scx_root_enable_workfn(struct kthread_work *work)
  		}
  	}
  
@@ -160,7 +160,7 @@ index 1bbc95a..4f91777 100644
  		sch->ops.name, scx_switched_all() ? "" : " (partial)");
  	kobject_uevent(&sch->kobj, KOBJ_ADD);
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 7eabbb2..6180d0e 100644
+index 03973fc..589dc48 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
 @@ -741,6 +741,35 @@ sum_w_vruntime_sub(struct cfs_rq *cfs_rq, struct sched_entity *se)
